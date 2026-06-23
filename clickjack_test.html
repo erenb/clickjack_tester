@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clickjack Test Sayfası</title>
+    <style>
+        /* Test edilecek hedef siteyi buraya yazın */
+        #target_website {
+            width: 900px;
+            height: 600px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            filter: alpha(opacity=50); /* Eski tarayıcılar için */
+            opacity: 0.5; /* Saydamlık: 0 yaparsanız tamamen görünmez olur */
+            z-index: 2;
+        }
+
+        /* Kullanıcının gerçekten tıkladığını sandığı buton */
+        #decoy_button {
+            position: absolute;
+            top: 300px;
+            left: 450px;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="decoy_button">
+        <button type="button" style="padding: 20px; background-color: red; color: white;">
+            BEDAVA HEDİYE KAZANMAK İÇİN TIKLA!
+        </button>
+    </div>
+
+    <!-- Hedef siteyi iframe içinde çağırıyoruz -->
+    <iframe id="target_website" src="https://google.com"></iframe>
+
+    <p style="margin-top: 620px;">
+        <strong>Not:</strong> Eğer yukarıda hedef siteyi görüyorsanız, site <u>Clickjacking saldırısına karşı savunmasızdır</u>.
+    </p>
+
+</body>
+</html>
